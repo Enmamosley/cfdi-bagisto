@@ -1,0 +1,42 @@
+{
+    "name": "enmamosley/cfdi-bagisto",
+    "description": "Módulo de Facturación Electrónica Mexicana (CFDI 4.0) para Bagisto usando Facturapi",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["bagisto", "cfdi", "facturapi", "mexico", "invoicing", "sat"],
+    "authors": [
+        {
+            "name": "Webkul",
+            "email": "support@webkul.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "guzzlehttp/guzzle": "^7.0",
+        "bagisto/bagisto": "^2.0"
+    },
+    "require-dev": {
+        "pestphp/pest": "^3.0",
+        "orchestra/testbench": "^9.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Webkul\\Facturapi\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Webkul\\Facturapi\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Webkul\\Facturapi\\Providers\\FacturapiServiceProvider",
+                "Webkul\\Facturapi\\Providers\\ModuleServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
