@@ -21,11 +21,45 @@ Mexican electronic invoicing (CFDI 4.0) module for [Bagisto](https://bagisto.com
 
 ## Installation
 
-### 1. Install via Composer
+### Option A: Install via Composer (recommended)
 
 ```bash
-composer require webkul/facturapi
+composer require enmamosley/cfdi-bagisto
 ```
+
+> If the package is not yet on Packagist, add the repository first:
+>
+> ```json
+> // composer.json (root of your Bagisto project)
+> "repositories": [
+>     {
+>         "type": "vcs",
+>         "url": "https://github.com/Enmamosley/cfdi-bagisto"
+>     }
+> ]
+> ```
+> Then run `composer require enmamosley/cfdi-bagisto`.
+
+### Option B: Manual installation
+
+1. Copy the package to `packages/Webkul/Facturapi/`
+2. Add the autoload entry in your project's `composer.json`:
+   ```json
+   "autoload": {
+       "psr-4": {
+           "Webkul\\Facturapi\\": "packages/Webkul/Facturapi/src/"
+       }
+   }
+   ```
+3. Register the providers in `bootstrap/providers.php`:
+   ```php
+   return [
+       // ... existing providers
+       \Webkul\Facturapi\Providers\FacturapiServiceProvider::class,
+       \Webkul\Facturapi\Providers\ModuleServiceProvider::class,
+   ];
+   ```
+4. Run `composer dump-autoload`
 
 ### 2. Run migrations
 
@@ -129,12 +163,34 @@ The module listens to:
 | `sales.invoice.save.after` | Auto-generates CFDI if mode is "on invoice creation" |
 | `checkout.order.save.after` | Auto-generates CFDI if mode is "on order creation" |
 
+## Customization
+
+Publish the views to customize the UI:
+
+```bash
+php artisan vendor:publish --tag=facturapi-views
+```
+
+Publish the translations:
+
+```bash
+php artisan vendor:publish --tag=facturapi-lang
+```
+
 ## Uninstallation
 
 ```bash
 php artisan migrate:rollback --path=packages/Webkul/Facturapi/src/Database/Migrations
-composer remove webkul/facturapi
+composer remove enmamosley/cfdi-bagisto
 ```
+
+## Contributing
+
+Pull requests are welcome. For major changes, please open an issue first.
+
+## Author
+
+**Enmanoell Mosley** — [enma@mosley.mx](mailto:enma@mosley.mx)
 
 ## License
 
